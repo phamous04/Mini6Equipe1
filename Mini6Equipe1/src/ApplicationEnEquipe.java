@@ -149,8 +149,8 @@ public class ApplicationEnEquipe extends JFrame {
 		JButton btnReponse = new JButton("Réponse");
 		btnReponse.addActionListener(new ActionListener() {
 			public void actionPerformed(ActionEvent e) {
-				JOptionPane.showMessageDialog(null, "La somme de " + spnNombre1.getValue() + " + " + spnNombre2.getValue()
-						+ " est égal à " + lblNombreReponse.getText());
+				JOptionPane.showMessageDialog(null, "La somme de " + spnNombre1.getValue() + " + "
+						+ spnNombre2.getValue() + " est égal à " + lblNombreReponse.getText());
 
 			}
 		});
@@ -337,6 +337,15 @@ public class ApplicationEnEquipe extends JFrame {
 		lblTexteR.setBounds(20, 36, 171, 14);
 		panelTestCouleur.add(lblTexteR);
 
+		JCheckBox chckbxAnimation = new JCheckBox("Animation ?");
+		chckbxAnimation.setBounds(379, 402, 97, 23);
+		contentPane.add(chckbxAnimation);
+
+		AnimationPanel animationPanel = new AnimationPanel(
+				OutilsImage.lireImageEtRedimensionner("chien.jpg", 183, 100));
+		animationPanel.setBounds(389, 432, 183, 100);
+		contentPane.add(animationPanel);
+
 	} // fin constructeur
 
 	/**
@@ -367,5 +376,7 @@ public class ApplicationEnEquipe extends JFrame {
 	// Natael Lavoie
 	private void handleColorChanged() {
 		lblTestDeCouleur.setBackground(new Color(sldRouge.getValue(), sldVert.getValue(), sldBleu.getValue()));
-	}
-}// fin classe
+
+	}// Fin methode
+
+} // fin classe
