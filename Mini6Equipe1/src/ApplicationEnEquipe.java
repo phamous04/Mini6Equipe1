@@ -68,6 +68,9 @@ public class ApplicationEnEquipe extends JFrame {
 	private ArrayList<Etudiant> lesEtudiants;
 	/** Le prix total de la pizza **/
 	private int prixTotalPizza = 10;
+	private JCheckBox chckbxAnimation;
+	/** le panel animer avec un image*/
+	AnimationPanel animationPanel = null;
 
 	/**
 	 * Demarrage de l'application
@@ -324,12 +327,17 @@ public class ApplicationEnEquipe extends JFrame {
 		lblTexteR.setBounds(20, 36, 171, 14);
 		panelTestCouleur.add(lblTexteR);
 		
-		JCheckBox chckbxAnimation = new JCheckBox("Animation ?");
+		chckbxAnimation = new JCheckBox("Animation ?");
+		chckbxAnimation.addActionListener(new ActionListener() {
+			public void actionPerformed(ActionEvent e) {
+				animationPanel.setWantAnimation(chckbxAnimation.isSelected());
+			}
+		});
 		chckbxAnimation.setBounds(379, 402, 97, 23);
 		contentPane.add(chckbxAnimation);
 		
-		AnimationPanel animationPanel = new AnimationPanel(OutilsImage.lireImageEtRedimensionner("chien.jpg", 183, 100));
-		animationPanel.setBounds(389, 432, 183, 100);
+		animationPanel = new AnimationPanel(OutilsImage.lireImageEtRedimensionner("yastene-adda.jpg", 269, 147));
+		animationPanel.setBounds(389, 432, 269, 147);
 		contentPane.add(animationPanel);
 
 	} // fin constructeur
