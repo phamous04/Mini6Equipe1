@@ -26,7 +26,6 @@ import javax.swing.ButtonGroup;
 
 import javax.swing.JButton;
 
-
 /**
  * Cette application sert de canevas pour pratiquer la structuration adequate du
  * code dans un contexte de travail en equipe, ainsi que la gestion des conflits
@@ -80,8 +79,7 @@ public class ApplicationEnEquipe extends JFrame {
 	private JRadioButton rdbtnPizzaPetite;
 	private JLabel lblInformationPizz;
 
-
-	/** le panel animer avec un image*/
+	/** le panel animer avec un image */
 	AnimationPanel animationPanel = null;
 	private JLabel lblAgeEtudiant;
 
@@ -214,11 +212,11 @@ public class ApplicationEnEquipe extends JFrame {
 		lblAnneeEtudiant.setFont(new Font("Tahoma", Font.PLAIN, 13));
 		lblAnneeEtudiant.setBounds(65, 72, 32, 14);
 		panelEtudiants.add(lblAnneeEtudiant);
-		
+
 		JLabel lblNewLabel = new JLabel("Âge:");
 		lblNewLabel.setBounds(10, 97, 46, 14);
 		panelEtudiants.add(lblNewLabel);
-		
+
 		lblAgeEtudiant = new JLabel("?");
 		lblAgeEtudiant.setForeground(Color.BLUE);
 		lblAgeEtudiant.setFont(new Font("Tahoma", Font.PLAIN, 13));
@@ -236,7 +234,7 @@ public class ApplicationEnEquipe extends JFrame {
 		lblInformationPizz = new JLabel("Prix d'une pizza de base : $10");
 		lblInformationPizz.setBounds(10, 29, 220, 14);
 		panelPizza.add(lblInformationPizz);
-		
+
 		chckbxPepperoni = new JCheckBox("Pepperoni (+3$)");
 		chckbxPepperoni.addActionListener(new ActionListener() {
 			public void actionPerformed(ActionEvent e) {
@@ -245,8 +243,7 @@ public class ApplicationEnEquipe extends JFrame {
 		});
 		chckbxPepperoni.setBounds(10, 50, 131, 23);
 		panelPizza.add(chckbxPepperoni);
-		
-		
+
 		chckbxChampignons = new JCheckBox("Champignons (+2$)");
 		chckbxChampignons.addActionListener(new ActionListener() {
 			public void actionPerformed(ActionEvent e) {
@@ -273,7 +270,7 @@ public class ApplicationEnEquipe extends JFrame {
 		lblSigneDollar.setFont(new Font("Tahoma", Font.PLAIN, 14));
 		lblSigneDollar.setBounds(129, 113, 46, 14);
 		panelPizza.add(lblSigneDollar);
-		
+
 		rdbtnPizzaPetite = new JRadioButton("Petite : $10");
 		rdbtnPizzaPetite.addActionListener(new ActionListener() {
 			public void actionPerformed(ActionEvent e) {
@@ -284,7 +281,7 @@ public class ApplicationEnEquipe extends JFrame {
 		buttonGroup.add(rdbtnPizzaPetite);
 		rdbtnPizzaPetite.setBounds(176, 50, 109, 23);
 		panelPizza.add(rdbtnPizzaPetite);
-		
+
 		JRadioButton rdbtnPizzaGrande = new JRadioButton("Grande : $15");
 		rdbtnPizzaGrande.addActionListener(new ActionListener() {
 			public void actionPerformed(ActionEvent e) {
@@ -371,7 +368,7 @@ public class ApplicationEnEquipe extends JFrame {
 		JLabel lblTexteR = new JLabel("Quantit\u00E9 de rouge:");
 		lblTexteR.setBounds(20, 36, 171, 14);
 		panelTestCouleur.add(lblTexteR);
-		
+
 		JCheckBox chckbxAnimation = new JCheckBox("Animation ?");
 		chckbxAnimation.addActionListener(new ActionListener() {
 			public void actionPerformed(ActionEvent e) {
@@ -380,7 +377,7 @@ public class ApplicationEnEquipe extends JFrame {
 		});
 		chckbxAnimation.setBounds(379, 402, 97, 23);
 		contentPane.add(chckbxAnimation);
-		
+
 		animationPanel = new AnimationPanel(OutilsImage.lireImageEtRedimensionner("yastene-adda.jpg", 269, 147));
 		animationPanel.setBounds(389, 432, 269, 147);
 		contentPane.add(animationPanel);
@@ -408,8 +405,8 @@ public class ApplicationEnEquipe extends JFrame {
 	private void setReponse() {
 		lblNombreReponse.setText(String.valueOf((int) spnNombre1.getValue() + (int) spnNombre2.getValue()));
 
-
 	}
+
 	/**
 	 * Methode qui affiche le nom de l'etudiant et l'annee
 	 */
@@ -431,8 +428,10 @@ public class ApplicationEnEquipe extends JFrame {
 		lblTestDeCouleur.setBackground(new Color(sldRouge.getValue(), sldVert.getValue(), sldBleu.getValue()));
 
 	}
+
 	/**
-	 * ajoute trois dolars s'il y a des pepperonis sur la pizza ou les enleve quand il n'y en a pas
+	 * ajoute trois dolars s'il y a des pepperonis sur la pizza ou les enleve quand
+	 * il n'y en a pas
 	 */
 	// Nokto Lapointe
 	private void pizzaAvecPepperoni() {
@@ -443,8 +442,10 @@ public class ApplicationEnEquipe extends JFrame {
 		}
 		lblPrixFinalPizza.setText(prixTotalPizza + "");
 	}
+
 	/**
-	 * ajoute deux dolars s'il y a des champigons sur la pizza ou les enleve quand il n'y en a pas
+	 * ajoute deux dolars s'il y a des champigons sur la pizza ou les enleve quand
+	 * il n'y en a pas
 	 */
 	// Nokto Lapointe
 	private void pizzaAvecChampignon() {
@@ -455,7 +456,7 @@ public class ApplicationEnEquipe extends JFrame {
 		}
 		lblPrixFinalPizza.setText(prixTotalPizza + "");
 	}
-	
+
 	/**
 	 * calcul le prix de la pizza selon la taille choisit
 	 */
@@ -464,8 +465,7 @@ public class ApplicationEnEquipe extends JFrame {
 		if (rdbtnPizzaPetite.isSelected()) {
 			prixTotalPizza = 10;
 			lblInformationPizz.setText("Prix d'une pizza de base : $" + prixTotalPizza);
-		}
-		else {
+		} else {
 			prixTotalPizza = 15;
 			lblInformationPizz.setText("Prix d'une pizza de base : $" + prixTotalPizza);
 		}
@@ -474,14 +474,8 @@ public class ApplicationEnEquipe extends JFrame {
 		}
 		if (chckbxPepperoni.isSelected()) {
 			prixTotalPizza += 3;
-			}
+		}
 		lblPrixFinalPizza.setText(prixTotalPizza + "");
-		
+
 	}
-// fin classe
-
-
-	}// Fin methode
-
- // fin classe
-
+}
