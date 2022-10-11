@@ -10,6 +10,7 @@ import javax.swing.JCheckBox;
 import javax.swing.JComboBox;
 import javax.swing.JFrame;
 import javax.swing.JLabel;
+import javax.swing.JOptionPane;
 import javax.swing.JPanel;
 import javax.swing.JSlider;
 import javax.swing.JSpinner;
@@ -19,6 +20,7 @@ import javax.swing.border.EtchedBorder;
 import javax.swing.border.TitledBorder;
 import javax.swing.event.ChangeEvent;
 import javax.swing.event.ChangeListener;
+import javax.swing.JButton;
 
 /**
  * Cette application sert de canevas pour pratiquer la structuration adequate du
@@ -143,6 +145,17 @@ public class ApplicationEnEquipe extends JFrame {
 		lblEgal.setFont(new Font("Tahoma", Font.PLAIN, 14));
 		lblEgal.setBounds(150, 31, 24, 14);
 		panelAddition.add(lblEgal);
+
+		JButton btnReponse = new JButton("Réponse");
+		btnReponse.addActionListener(new ActionListener() {
+			public void actionPerformed(ActionEvent e) {
+				JOptionPane.showMessageDialog(null, "La somme de " + spnNombre1.getValue() + " + " + spnNombre2.getValue()
+						+ " est égal à " + lblNombreReponse.getText());
+
+			}
+		});
+		btnReponse.setBounds(205, 29, 92, 20);
+		panelAddition.add(btnReponse);
 
 		JPanel panelEtudiants = new JPanel();
 		panelEtudiants.setBorder(new TitledBorder(
@@ -339,13 +352,13 @@ public class ApplicationEnEquipe extends JFrame {
 		lesEtudiants.add(e2);
 		lesEtudiants.add(e3);
 	}
-	
+
 	/**
 	 * Methode qui met la somme des deux valeurs des tourniquets.
 	 */
 	// Tin Pham
 	private void setReponse() {
-		lblNombreReponse.setText(String.valueOf((int)spnNombre1.getValue() + (int)spnNombre2.getValue()));
+		lblNombreReponse.setText(String.valueOf((int) spnNombre1.getValue() + (int) spnNombre2.getValue()));
 	}
 
 	/**
@@ -355,5 +368,4 @@ public class ApplicationEnEquipe extends JFrame {
 	private void handleColorChanged() {
 		lblTestDeCouleur.setBackground(new Color(sldRouge.getValue(), sldVert.getValue(), sldBleu.getValue()));
 	}
-
 }// fin classe
