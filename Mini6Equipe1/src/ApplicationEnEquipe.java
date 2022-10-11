@@ -66,6 +66,8 @@ public class ApplicationEnEquipe extends JFrame {
 	
 	/** le tableau destine a contenir une liste d'etudiants */
 	private ArrayList<Etudiant> lesEtudiants;
+	/** Le prix total de la pizza**/
+	private int prixTotalPizza = 10;
 	
 
 	/**
@@ -194,6 +196,13 @@ public class ApplicationEnEquipe extends JFrame {
 		chckbxPepperoni = new JCheckBox("Pepperoni (+3$)");
 		chckbxPepperoni.addActionListener(new ActionListener() {
 			public void actionPerformed(ActionEvent e) {
+				if (chckbxPepperoni.isSelected()) {
+					prixTotalPizza+= 3;
+				}else {
+					prixTotalPizza-= 3;
+				}
+				lblPrixFinalPizza.setText(prixTotalPizza + "");
+				
 			}
 		});
 		chckbxPepperoni.setBounds(10, 50, 131, 23);
@@ -202,6 +211,13 @@ public class ApplicationEnEquipe extends JFrame {
 		chckbxChampignons = new JCheckBox("Champignons (+2$)");
 		chckbxChampignons.addActionListener(new ActionListener() {
 			public void actionPerformed(ActionEvent e) {
+				if (chckbxChampignons.isSelected()) {
+					prixTotalPizza+= 2;
+				}else {
+					prixTotalPizza-= 2;
+				}
+				lblPrixFinalPizza.setText(prixTotalPizza + "");
+				
 			}
 		});
 		chckbxChampignons.setBounds(10, 71, 164, 23);
