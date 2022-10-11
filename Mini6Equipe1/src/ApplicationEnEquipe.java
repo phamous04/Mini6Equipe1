@@ -10,6 +10,7 @@ import javax.swing.JCheckBox;
 import javax.swing.JComboBox;
 import javax.swing.JFrame;
 import javax.swing.JLabel;
+import javax.swing.JOptionPane;
 import javax.swing.JPanel;
 import javax.swing.JSlider;
 import javax.swing.JSpinner;
@@ -19,6 +20,7 @@ import javax.swing.border.EtchedBorder;
 import javax.swing.border.TitledBorder;
 import javax.swing.event.ChangeEvent;
 import javax.swing.event.ChangeListener;
+import javax.swing.JButton;
 
 /**
  * Cette application sert de canevas pour pratiquer la structuration adequate du
@@ -66,12 +68,13 @@ public class ApplicationEnEquipe extends JFrame {
 
 	/** le tableau destine a contenir une liste d'etudiants */
 	private ArrayList<Etudiant> lesEtudiants;
+
 	/** Le prix total de la pizza **/
 	private int prixTotalPizza = 10;
 	private JCheckBox chckbxAnimation;
 	/** le panel animer avec un image*/
 	AnimationPanel animationPanel = null;
-
+	private JLabel lblAgeEtudiant;
 	/**
 	 * Demarrage de l'application
 	 */
@@ -147,6 +150,17 @@ public class ApplicationEnEquipe extends JFrame {
 		lblEgal.setBounds(150, 31, 24, 14);
 		panelAddition.add(lblEgal);
 
+		JButton btnReponse = new JButton("Réponse");
+		btnReponse.addActionListener(new ActionListener() {
+			public void actionPerformed(ActionEvent e) {
+				JOptionPane.showMessageDialog(null, "La somme de " + spnNombre1.getValue() + " + "
+						+ spnNombre2.getValue() + " est égal à " + lblNombreReponse.getText());
+
+			}
+		});
+		btnReponse.setBounds(205, 29, 92, 20);
+		panelAddition.add(btnReponse);
+
 		JPanel panelEtudiants = new JPanel();
 		panelEtudiants.setBorder(new TitledBorder(
 				new EtchedBorder(EtchedBorder.LOWERED, new Color(255, 255, 255), new Color(160, 160, 160)),
@@ -158,6 +172,7 @@ public class ApplicationEnEquipe extends JFrame {
 		cbxNoEtudiant = new JComboBox<String>();
 		cbxNoEtudiant.addActionListener(new ActionListener() {
 			public void actionPerformed(ActionEvent e) {
+				michelAffichageEtudiant();
 			}
 		});
 		cbxNoEtudiant.setBounds(249, 23, 32, 22);
@@ -170,25 +185,35 @@ public class ApplicationEnEquipe extends JFrame {
 
 		JLabel lblTxtNom = new JLabel("Nom:");
 		lblTxtNom.setFont(new Font("Tahoma", Font.PLAIN, 13));
-		lblTxtNom.setBounds(10, 72, 46, 14);
+		lblTxtNom.setBounds(10, 52, 46, 14);
 		panelEtudiants.add(lblTxtNom);
 
 		lblNomEtudiant = new JLabel("?");
 		lblNomEtudiant.setForeground(Color.BLUE);
 		lblNomEtudiant.setFont(new Font("Tahoma", Font.PLAIN, 13));
-		lblNomEtudiant.setBounds(63, 72, 124, 14);
+		lblNomEtudiant.setBounds(55, 52, 124, 14);
 		panelEtudiants.add(lblNomEtudiant);
 
-		JLabel lblTxtAnnee = new JLabel("Ann\u00E9e");
+		JLabel lblTxtAnnee = new JLabel("Année:");
 		lblTxtAnnee.setFont(new Font("Tahoma", Font.PLAIN, 13));
-		lblTxtAnnee.setBounds(192, 72, 56, 14);
+		lblTxtAnnee.setBounds(10, 72, 56, 14);
 		panelEtudiants.add(lblTxtAnnee);
 
 		lblAnneeEtudiant = new JLabel("?");
 		lblAnneeEtudiant.setForeground(Color.BLUE);
 		lblAnneeEtudiant.setFont(new Font("Tahoma", Font.PLAIN, 13));
-		lblAnneeEtudiant.setBounds(250, 72, 32, 14);
+		lblAnneeEtudiant.setBounds(65, 72, 32, 14);
 		panelEtudiants.add(lblAnneeEtudiant);
+		
+		JLabel lblNewLabel = new JLabel("Âge:");
+		lblNewLabel.setBounds(10, 97, 46, 14);
+		panelEtudiants.add(lblNewLabel);
+		
+		lblAgeEtudiant = new JLabel("?");
+		lblAgeEtudiant.setForeground(Color.BLUE);
+		lblAgeEtudiant.setFont(new Font("Tahoma", Font.PLAIN, 13));
+		lblAgeEtudiant.setBounds(44, 97, 46, 14);
+		panelEtudiants.add(lblAgeEtudiant);
 
 		JPanel panelPizza = new JPanel();
 		panelPizza.setBorder(new TitledBorder(
@@ -333,6 +358,8 @@ public class ApplicationEnEquipe extends JFrame {
 				animationPanel.setWantAnimation(chckbxAnimation.isSelected());
 			}
 		});
+
+		JCheckBox chckbxAnimation = new JCheckBox("Animation ?");
 		chckbxAnimation.setBounds(379, 402, 97, 23);
 		contentPane.add(chckbxAnimation);
 		
@@ -348,20 +375,34 @@ public class ApplicationEnEquipe extends JFrame {
 	// Caroline Houle
 	private void initialisation() {
 		lesEtudiants = new ArrayList<Etudiant>();
-		Etudiant e1 = new Etudiant("Paul", 3);
-		Etudiant e2 = new Etudiant("Julie", 1);
-		Etudiant e3 = new Etudiant("Antoine", 2);
+		Etudiant e1 = new Etudiant("Paul", 3, 19);
+		Etudiant e2 = new Etudiant("Julie", 1, 20);
+		Etudiant e3 = new Etudiant("Antoine", 2, 18);
 		lesEtudiants.add(e1);
 		lesEtudiants.add(e2);
 		lesEtudiants.add(e3);
 	}
-	
+
 	/**
 	 * Methode qui met la somme des deux valeurs des tourniquets.
 	 */
 	// Tin Pham
 	private void setReponse() {
-		lblNombreReponse.setText(String.valueOf((int)spnNombre1.getValue() + (int)spnNombre2.getValue()));
+		lblNombreReponse.setText(String.valueOf((int) spnNombre1.getValue() + (int) spnNombre2.getValue()));
+
+
+	}
+	/**
+	 * Methode qui affiche le nom de l'etudiant et l'annee
+	 */
+	// Michel Vuu
+	public void michelAffichageEtudiant() {
+		initialisation();
+		Etudiant etudiant = lesEtudiants.get((int) cbxNoEtudiant.getSelectedIndex());
+		lblNomEtudiant.setText(etudiant.getNom());
+		lblAnneeEtudiant.setText(String.valueOf(etudiant.getAnnee()));
+		lblAgeEtudiant.setText(String.valueOf(etudiant.getAge()));
+
 	}
 
 	/**
@@ -370,5 +411,7 @@ public class ApplicationEnEquipe extends JFrame {
 	// Natael Lavoie
 	private void handleColorChanged() {
 		lblTestDeCouleur.setBackground(new Color(sldRouge.getValue(), sldVert.getValue(), sldBleu.getValue()));
-	} //Fin methode
-}// fin classe
+
+	}// Fin methode
+
+} // fin classe
