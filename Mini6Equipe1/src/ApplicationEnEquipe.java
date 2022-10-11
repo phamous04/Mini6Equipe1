@@ -63,7 +63,6 @@ public class ApplicationEnEquipe extends JFrame {
 	private JSlider sldBleu;
 	/** etiquette pour afficher la couleur **/
 	private JLabel lblTestDeCouleur;
-
 	/** le tableau destine a contenir une liste d'etudiants */
 	private ArrayList<Etudiant> lesEtudiants;
 	/** Le prix total de la pizza **/
@@ -198,32 +197,21 @@ public class ApplicationEnEquipe extends JFrame {
 		JLabel lblInformationPizz = new JLabel("Prix d'une pizza de base : $10");
 		lblInformationPizz.setBounds(10, 29, 220, 14);
 		panelPizza.add(lblInformationPizz);
-
+		
 		chckbxPepperoni = new JCheckBox("Pepperoni (+3$)");
 		chckbxPepperoni.addActionListener(new ActionListener() {
 			public void actionPerformed(ActionEvent e) {
-				if (chckbxPepperoni.isSelected()) {
-					prixTotalPizza += 3;
-				} else {
-					prixTotalPizza -= 3;
-				}
-				lblPrixFinalPizza.setText(prixTotalPizza + "");
-
+				pizzaAvecPepperoni();
 			}
 		});
 		chckbxPepperoni.setBounds(10, 50, 131, 23);
 		panelPizza.add(chckbxPepperoni);
-
+		
+		
 		chckbxChampignons = new JCheckBox("Champignons (+2$)");
 		chckbxChampignons.addActionListener(new ActionListener() {
 			public void actionPerformed(ActionEvent e) {
-				if (chckbxChampignons.isSelected()) {
-					prixTotalPizza += 2;
-				} else {
-					prixTotalPizza -= 2;
-				}
-				lblPrixFinalPizza.setText(prixTotalPizza + "");
-
+				pizzaAvecChampignon();
 			}
 		});
 		chckbxChampignons.setBounds(10, 71, 164, 23);
@@ -346,6 +334,24 @@ public class ApplicationEnEquipe extends JFrame {
 	// Natael Lavoie
 	private void handleColorChanged() {
 		lblTestDeCouleur.setBackground(new Color(sldRouge.getValue(), sldVert.getValue(), sldBleu.getValue()));
+	}
+	// Nokto Lapointe
+	private void pizzaAvecPepperoni() {
+		if (chckbxPepperoni.isSelected()) {
+			prixTotalPizza += 3;
+		} else {
+			prixTotalPizza -= 3;
+		}
+		lblPrixFinalPizza.setText(prixTotalPizza + "");
+	}
+	// Nokto Lapointe
+	private void pizzaAvecChampignon() {
+		if (chckbxChampignons.isSelected()) {
+			prixTotalPizza += 2;
+		} else {
+			prixTotalPizza -= 2;
+		}
+		lblPrixFinalPizza.setText(prixTotalPizza + "");
 	}
 
 }// fin classe
