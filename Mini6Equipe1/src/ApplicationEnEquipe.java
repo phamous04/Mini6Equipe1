@@ -19,6 +19,8 @@ import javax.swing.border.EtchedBorder;
 import javax.swing.border.TitledBorder;
 import javax.swing.event.ChangeEvent;
 import javax.swing.event.ChangeListener;
+import javax.swing.JRadioButton;
+import javax.swing.ButtonGroup;
 
 /**
  * Cette application sert de canevas pour pratiquer la structuration adequate du
@@ -67,6 +69,9 @@ public class ApplicationEnEquipe extends JFrame {
 	private ArrayList<Etudiant> lesEtudiants;
 	/** Le prix total de la pizza **/
 	private int prixTotalPizza = 10;
+	private final ButtonGroup buttonGroup = new ButtonGroup();
+	private JRadioButton rdbtnPizzaPetite;
+	private JLabel lblInformationPizz;
 
 	/**
 	 * Demarrage de l'application
@@ -194,7 +199,7 @@ public class ApplicationEnEquipe extends JFrame {
 		contentPane.add(panelPizza);
 		panelPizza.setLayout(null);
 
-		JLabel lblInformationPizz = new JLabel("Prix d'une pizza de base : $10");
+		lblInformationPizz = new JLabel("Prix d'une pizza de base : $10");
 		lblInformationPizz.setBounds(10, 29, 220, 14);
 		panelPizza.add(lblInformationPizz);
 		
@@ -234,6 +239,27 @@ public class ApplicationEnEquipe extends JFrame {
 		lblSigneDollar.setFont(new Font("Tahoma", Font.PLAIN, 14));
 		lblSigneDollar.setBounds(129, 113, 46, 14);
 		panelPizza.add(lblSigneDollar);
+		
+		rdbtnPizzaPetite = new JRadioButton("Petite : $10");
+		rdbtnPizzaPetite.addActionListener(new ActionListener() {
+			public void actionPerformed(ActionEvent e) {
+				calculDuPrix();
+			}
+		});
+		rdbtnPizzaPetite.setSelected(true);
+		buttonGroup.add(rdbtnPizzaPetite);
+		rdbtnPizzaPetite.setBounds(176, 50, 109, 23);
+		panelPizza.add(rdbtnPizzaPetite);
+		
+		JRadioButton rdbtnPizzaGrande = new JRadioButton("Grande : $15");
+		rdbtnPizzaGrande.addActionListener(new ActionListener() {
+			public void actionPerformed(ActionEvent e) {
+				calculDuPrix();
+			}
+		});
+		buttonGroup.add(rdbtnPizzaGrande);
+		rdbtnPizzaGrande.setBounds(176, 71, 109, 23);
+		panelPizza.add(rdbtnPizzaGrande);
 
 		JPanel panelTestCouleur = new JPanel();
 		panelTestCouleur.setBorder(new TitledBorder(
@@ -343,6 +369,9 @@ public class ApplicationEnEquipe extends JFrame {
 	private void handleColorChanged() {
 		lblTestDeCouleur.setBackground(new Color(sldRouge.getValue(), sldVert.getValue(), sldBleu.getValue()));
 	}
+	/**
+	 * ajoute trois dolars s'il y a des pepperonis sur la pizza ou les enleve quand il n'y en a pas
+	 */
 	// Nokto Lapointe
 	private void pizzaAvecPepperoni() {
 		if (chckbxPepperoni.isSelected()) {
@@ -352,6 +381,9 @@ public class ApplicationEnEquipe extends JFrame {
 		}
 		lblPrixFinalPizza.setText(prixTotalPizza + "");
 	}
+	/**
+	 * ajoute deux dolars s'il y a des champigons sur la pizza ou les enleve quand il n'y en a pas
+	 */
 	// Nokto Lapointe
 	private void pizzaAvecChampignon() {
 		if (chckbxChampignons.isSelected()) {
@@ -361,5 +393,27 @@ public class ApplicationEnEquipe extends JFrame {
 		}
 		lblPrixFinalPizza.setText(prixTotalPizza + "");
 	}
-
+	
+	/**
+	 * calcul le prix de la pizza selon la taille choisit
+	 */
+	// Nokto Lapointe
+	private void calculDuPrix() {
+		if (rdbtnPizzaPetite.isSelected()) {
+			prixTotalPizza = 10;
+			lblInformationPizz.setText("Prix d'une pizza de base : $" + prixTotalPizza);
+		}
+		else {
+			prixTotalPizza = 15;
+			lblInformationPizz.setText("Prix d'une pizza de base : $" + prixTotalPizza);
+		}
+		if (chckbxChampignons.isSelected()) {
+			prixTotalPizza += 2;
+		}
+		if (chckbxPepperoni.isSelected()) {
+			prixTotalPizza += 3;
+			}
+		lblPrixFinalPizza.setText(prixTotalPizza + "");
+		
+	}
 }// fin classe
