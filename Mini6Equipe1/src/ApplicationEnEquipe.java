@@ -110,7 +110,7 @@ public class ApplicationEnEquipe extends JFrame {
 		spnNombre1 = new JSpinner();
 		spnNombre1.addChangeListener(new ChangeListener() {
 			public void stateChanged(ChangeEvent e) {
-				lblNombreReponse.setText(String.valueOf((int)spnNombre1.getValue() + (int)spnNombre2.getValue()));
+				setReponse();
 			}
 		});
 		spnNombre1.setFont(new Font("Tahoma", Font.PLAIN, 14));
@@ -120,7 +120,7 @@ public class ApplicationEnEquipe extends JFrame {
 		spnNombre2 = new JSpinner();
 		spnNombre2.addChangeListener(new ChangeListener() {
 			public void stateChanged(ChangeEvent e) {
-				lblNombreReponse.setText(String.valueOf((int)spnNombre1.getValue() + (int)spnNombre2.getValue()));
+				setReponse();
 			}
 		});
 		spnNombre2.setFont(new Font("Tahoma", Font.PLAIN, 14));
@@ -326,6 +326,14 @@ public class ApplicationEnEquipe extends JFrame {
 		lesEtudiants.add(e1);
 		lesEtudiants.add(e2);
 		lesEtudiants.add(e3);
+	}
+	
+	/**
+	 * Methode qui met la somme des deux valeurs des tourniquets.
+	 */
+	// Tin Pham
+	private void setReponse() {
+		lblNombreReponse.setText(String.valueOf((int)spnNombre1.getValue() + (int)spnNombre2.getValue()));
 	}
 
 	/**
