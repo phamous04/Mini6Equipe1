@@ -26,6 +26,10 @@ import javax.swing.event.ChangeListener;
  * travail en equipe, ainsi que la gestion des conflits sur GitLab.
  * 
  * @author Caroline Houle
+ * @author Natael Lavoie
+ * @author Nokto Lapointe
+ * @author Michel Vuu
+ * @author Huu Tin Pham
  *
  */
 public class ApplicationEnEquipe extends JFrame {
