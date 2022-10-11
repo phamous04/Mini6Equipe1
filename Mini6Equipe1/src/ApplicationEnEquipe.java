@@ -71,7 +71,6 @@ public class ApplicationEnEquipe extends JFrame {
 
 	/** Le prix total de la pizza **/
 	private int prixTotalPizza = 10;
-	private JCheckBox chckbxAnimation;
 	/** le panel animer avec un image*/
 	AnimationPanel animationPanel = null;
 	private JLabel lblAgeEtudiant;
@@ -352,14 +351,12 @@ public class ApplicationEnEquipe extends JFrame {
 		lblTexteR.setBounds(20, 36, 171, 14);
 		panelTestCouleur.add(lblTexteR);
 		
-		chckbxAnimation = new JCheckBox("Animation ?");
+		JCheckBox chckbxAnimation = new JCheckBox("Animation ?");
 		chckbxAnimation.addActionListener(new ActionListener() {
 			public void actionPerformed(ActionEvent e) {
 				animationPanel.setWantAnimation(chckbxAnimation.isSelected());
 			}
 		});
-
-		JCheckBox chckbxAnimation = new JCheckBox("Animation ?");
 		chckbxAnimation.setBounds(379, 402, 97, 23);
 		contentPane.add(chckbxAnimation);
 		
