@@ -69,6 +69,7 @@ public class ApplicationEnEquipe extends JFrame {
 
 	/** Le prix total de la pizza **/
 	private int prixTotalPizza = 10;
+	private JLabel lblAgeEtudiant;
 
 	/**
 	 * Demarrage de l'application
@@ -169,25 +170,35 @@ public class ApplicationEnEquipe extends JFrame {
 
 		JLabel lblTxtNom = new JLabel("Nom:");
 		lblTxtNom.setFont(new Font("Tahoma", Font.PLAIN, 13));
-		lblTxtNom.setBounds(10, 72, 46, 14);
+		lblTxtNom.setBounds(10, 52, 46, 14);
 		panelEtudiants.add(lblTxtNom);
 
 		lblNomEtudiant = new JLabel("?");
 		lblNomEtudiant.setForeground(Color.BLUE);
 		lblNomEtudiant.setFont(new Font("Tahoma", Font.PLAIN, 13));
-		lblNomEtudiant.setBounds(63, 72, 124, 14);
+		lblNomEtudiant.setBounds(55, 52, 124, 14);
 		panelEtudiants.add(lblNomEtudiant);
 
-		JLabel lblTxtAnnee = new JLabel("Ann\u00E9e");
+		JLabel lblTxtAnnee = new JLabel("Année:");
 		lblTxtAnnee.setFont(new Font("Tahoma", Font.PLAIN, 13));
-		lblTxtAnnee.setBounds(192, 72, 56, 14);
+		lblTxtAnnee.setBounds(10, 72, 56, 14);
 		panelEtudiants.add(lblTxtAnnee);
 
 		lblAnneeEtudiant = new JLabel("?");
 		lblAnneeEtudiant.setForeground(Color.BLUE);
 		lblAnneeEtudiant.setFont(new Font("Tahoma", Font.PLAIN, 13));
-		lblAnneeEtudiant.setBounds(250, 72, 32, 14);
+		lblAnneeEtudiant.setBounds(65, 72, 32, 14);
 		panelEtudiants.add(lblAnneeEtudiant);
+		
+		JLabel lblNewLabel = new JLabel("Âge:");
+		lblNewLabel.setBounds(10, 97, 46, 14);
+		panelEtudiants.add(lblNewLabel);
+		
+		lblAgeEtudiant = new JLabel("?");
+		lblAgeEtudiant.setForeground(Color.BLUE);
+		lblAgeEtudiant.setFont(new Font("Tahoma", Font.PLAIN, 13));
+		lblAgeEtudiant.setBounds(44, 97, 46, 14);
+		panelEtudiants.add(lblAgeEtudiant);
 
 		JPanel panelPizza = new JPanel();
 		panelPizza.setBorder(new TitledBorder(
@@ -342,9 +353,9 @@ public class ApplicationEnEquipe extends JFrame {
 	// Caroline Houle
 	private void initialisation() {
 		lesEtudiants = new ArrayList<Etudiant>();
-		Etudiant e1 = new Etudiant("Paul", 3);
-		Etudiant e2 = new Etudiant("Julie", 1);
-		Etudiant e3 = new Etudiant("Antoine", 2);
+		Etudiant e1 = new Etudiant("Paul", 3, 19);
+		Etudiant e2 = new Etudiant("Julie", 1, 20);
+		Etudiant e3 = new Etudiant("Antoine", 2, 18);
 		lesEtudiants.add(e1);
 		lesEtudiants.add(e2);
 		lesEtudiants.add(e3);
@@ -366,6 +377,7 @@ public class ApplicationEnEquipe extends JFrame {
 		Etudiant etudiant = lesEtudiants.get((int) cbxNoEtudiant.getSelectedIndex());
 		lblNomEtudiant.setText(etudiant.getNom());
 		lblAnneeEtudiant.setText(String.valueOf(etudiant.getAnnee()));
+		lblAgeEtudiant.setText(String.valueOf(etudiant.getAge()));
 	}
 
 	/**
