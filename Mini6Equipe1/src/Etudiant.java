@@ -42,6 +42,7 @@ public class Etudiant {
 	 * Retourne l'age de l'etudiant
 	 * @return L'age de l'etudiant
 	 */
+	//Michel Vuu
 	public int getAge() {
 		return age;
 	}
