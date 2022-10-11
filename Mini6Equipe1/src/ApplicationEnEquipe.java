@@ -323,6 +323,14 @@ public class ApplicationEnEquipe extends JFrame {
 		JLabel lblTexteR = new JLabel("Quantit\u00E9 de rouge:");
 		lblTexteR.setBounds(20, 36, 171, 14);
 		panelTestCouleur.add(lblTexteR);
+		
+		JCheckBox chckbxAnimation = new JCheckBox("Animation ?");
+		chckbxAnimation.setBounds(379, 402, 97, 23);
+		contentPane.add(chckbxAnimation);
+		
+		AnimationPanel animationPanel = new AnimationPanel(OutilsImage.lireImageEtRedimensionner("chien.jpg", 183, 100));
+		animationPanel.setBounds(389, 432, 183, 100);
+		contentPane.add(animationPanel);
 
 	} // fin constructeur
 
@@ -346,6 +354,5 @@ public class ApplicationEnEquipe extends JFrame {
 	// Natael Lavoie
 	private void handleColorChanged() {
 		lblTestDeCouleur.setBackground(new Color(sldRouge.getValue(), sldVert.getValue(), sldBleu.getValue()));
-	}
-
+	} //Fin methode
 }// fin classe
