@@ -340,6 +340,10 @@ public class ApplicationEnEquipe extends JFrame {
 		lesEtudiants.add(e3);
 	}
 
+	/**
+	 * Methode qui change la couleur d'un label selon la valeur rgb désiré
+	 */
+	// Natael Lavoie
 	private void handleColorChanged() {
 		lblTestDeCouleur.setBackground(new Color(sldRouge.getValue(), sldVert.getValue(), sldBleu.getValue()));
 	}
