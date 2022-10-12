@@ -405,7 +405,7 @@ public class ApplicationEnEquipe extends JFrame {
 	private void setReponse() {
 		lblNombreReponse.setText(String.valueOf((int) spnNombre1.getValue() + (int) spnNombre2.getValue()));
 
-	}
+	}//fin methode
 
 	/**
 	 * Methode qui affiche le nom de l'etudiant et l'annee
@@ -418,7 +418,7 @@ public class ApplicationEnEquipe extends JFrame {
 		lblAnneeEtudiant.setText(String.valueOf(etudiant.getAnnee()));
 		lblAgeEtudiant.setText(String.valueOf(etudiant.getAge()));
 
-	}
+	}//fin methode
 
 	/**
 	 * Methode qui change la couleur d'un label selon la valeur rgb désiré
@@ -427,7 +427,7 @@ public class ApplicationEnEquipe extends JFrame {
 	private void handleColorChanged() {
 		lblTestDeCouleur.setBackground(new Color(sldRouge.getValue(), sldVert.getValue(), sldBleu.getValue()));
 
-	}
+	}//fin methode
 
 	/**
 	 * ajoute trois dolars s'il y a des pepperonis sur la pizza ou les enleve quand
@@ -441,7 +441,7 @@ public class ApplicationEnEquipe extends JFrame {
 			prixTotalPizza -= 3;
 		}
 		lblPrixFinalPizza.setText(prixTotalPizza + "");
-	}
+	}//fin methode
 
 	/**
 	 * ajoute deux dolars s'il y a des champigons sur la pizza ou les enleve quand
@@ -455,7 +455,7 @@ public class ApplicationEnEquipe extends JFrame {
 			prixTotalPizza -= 2;
 		}
 		lblPrixFinalPizza.setText(prixTotalPizza + "");
-	}
+	}//fin methode
 
 	/**
 	 * calcul le prix de la pizza selon la taille choisit
@@ -477,5 +477,5 @@ public class ApplicationEnEquipe extends JFrame {
 		}
 		lblPrixFinalPizza.setText(prixTotalPizza + "");
 
-	}
-}
+	}//fin methode
+}//fin classe
