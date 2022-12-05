@@ -122,4 +122,4 @@ public class OutilsImage {
 		}
 	}//fin methode
 
-}
+}//fin classe
